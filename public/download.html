@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Download Parking♠️Timer Web App</title>
+  <meta name="theme-color" content="#090d16" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at 50% 0%, #172033 0%, #080c14 60%, #030508 100%);
+      color: #f1f5f9;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem 1rem;
+    }
+    .card {
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 1.5rem;
+      padding: 2rem 1.5rem;
+      max-width: 480px;
+      width: 100%;
+      text-align: center;
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7), 0 0 40px rgba(56, 189, 248, 0.08);
+    }
+    .icon-wrapper {
+      width: 5.5rem;
+      height: 5.5rem;
+      margin: 0 auto 1.25rem;
+      border-radius: 1.25rem;
+      overflow: hidden;
+      border: 2px solid rgba(251, 191, 36, 0.5);
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.6), 0 0 20px rgba(251, 191, 36, 0.25);
+    }
+    .icon-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #38bdf8;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 0.25rem 0.75rem;
+      border-radius: 9999px;
+      margin-bottom: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    h1 {
+      font-size: 1.6rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+      color: #ffffff;
+    }
+    .subtitle {
+      font-size: 0.9rem;
+      color: #94a3b8;
+      line-height: 1.5;
+      margin-bottom: 1.5rem;
+    }
+    .btn-download-zip {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      width: 100%;
+      padding: 1rem 1.25rem;
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      color: #ffffff;
+      font-size: 1rem;
+      font-weight: 700;
+      border-radius: 1rem;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 10px 25px -5px rgba(34, 197, 94, 0.4);
+      transition: all 0.2s ease;
+      margin-bottom: 0.75rem;
+    }
+    .btn-download-zip:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 15px 30px -5px rgba(34, 197, 94, 0.6);
+      background: linear-gradient(135deg, #16a34a, #15803d);
+    }
+    .btn-download-html {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      width: 100%;
+      padding: 0.85rem 1.25rem;
+      background: rgba(56, 189, 248, 0.15);
+      color: #38bdf8;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border-radius: 1rem;
+      text-decoration: none;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      margin-bottom: 0.75rem;
+    }
+    .btn-download-html:hover {
+      background: rgba(56, 189, 248, 0.25);
+      color: #ffffff;
+    }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      color: #94a3b8;
+      font-size: 0.85rem;
+      text-decoration: none;
+      padding: 0.5rem 1rem;
+      border-radius: 0.75rem;
+      transition: color 0.15s ease;
+      margin-bottom: 1.25rem;
+    }
+    .btn-secondary:hover {
+      color: #ffffff;
+    }
+    .info-box {
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 0.85rem;
+      padding: 0.85rem 1rem;
+      font-size: 0.8rem;
+      color: #cbd5e1;
+      text-align: left;
+      line-height: 1.5;
+      margin-bottom: 1.25rem;
+    }
+    .info-box strong {
+      color: #fbbf24;
+      display: block;
+      margin-bottom: 0.2rem;
+    }
+    .guide {
+      text-align: left;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 1.25rem;
+    }
+    .guide h2 {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #38bdf8;
+      margin-bottom: 0.75rem;
+    }
+    .guide ol {
+      padding-left: 1.25rem;
+      font-size: 0.825rem;
+      color: #94a3b8;
+      line-height: 1.65;
+    }
+    .guide ol li {
+      margin-bottom: 0.4rem;
+    }
+    .guide code {
+      background: rgba(255, 255, 255, 0.1);
+      color: #f1f5f9;
+      padding: 0.15rem 0.35rem;
+      border-radius: 0.25rem;
+      font-size: 0.78rem;
+    }
+    .footer-link {
+      margin-top: 1.25rem;
+      font-size: 0.8rem;
+      color: #64748b;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="icon-wrapper">
+      <img src="/app-icon-192.png" alt="Parking♠️Timer App Icon" />
+    </div>
+
+    <div class="status-badge">
+      Ready for GitHub &amp; Mobile Home Screen
+    </div>
+
+    <h1>Parking♠️Timer</h1>
+    <p class="subtitle">Choose a direct download option below to save the files to your device and upload to your GitHub repository.</p>
+
+    <!-- Option 1: Complete GitHub Ready ZIP -->
+    <a href="/parking-timer-github-ready.zip" download="parking-timer-github-ready.zip" class="btn-download-zip" id="zipDownloadBtn">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+        <polyline points="7 10 12 15 17 10"></polyline>
+        <line x1="12" y1="15" x2="12" y2="3"></line>
+      </svg>
+      <span>Download Complete GitHub ZIP (Recommended)</span>
+    </a>
+
+    <!-- Option 2: Direct index.html file -->
+    <a href="/standalone-index.html" download="index.html" class="btn-download-html" id="htmlDownloadBtn">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+        <polyline points="14 2 14 8 20 8"></polyline>
+        <line x1="12" y1="18" x2="12" y2="12"></line>
+        <line x1="9" y1="15" x2="12" y2="18"></line>
+        <line x1="15" y1="15" x2="12" y2="18"></line>
+      </svg>
+      <span>Download Updated index.html (Complete Single-File)</span>
+    </a>
+
+    <!-- Return to App Button -->
+    <a href="/" class="btn-secondary">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="15 18 9 12 15 6"></polyline>
+      </svg>
+      <span>Open Live Meter App</span>
+    </a>
+
+    <div class="info-box">
+      <strong>Why download the ZIP?</strong>
+      The ZIP contains all required production files together (<code>index.html</code>, the Ace <code>manifest.json</code>, all app icons, CSS styles, and JavaScript modules). Dragging this into GitHub makes your app work instantly with the custom icon and offline sound alert.
+    </div>
+
+    <div class="guide">
+      <h2>3-Step GitHub Pages Guide:</h2>
+      <ol>
+        <li>Click <strong>Download Complete GitHub ZIP</strong> above and unzip it on your device.</li>
+        <li>Go to your GitHub repository &rarr; click <strong>Add file</strong> &rarr; <strong>Upload files</strong> &rarr; drag all the unzipped files into GitHub and click <strong>Commit changes</strong>.</li>
+        <li>Go to <strong>Settings &rarr; Pages</strong> &rarr; select <strong>main</strong> branch &rarr; click <strong>Save</strong>. Your live app is ready!</li>
+      </ol>
+    </div>
+
+    <div class="footer-link">
+      Password for VIP access in app: <strong style="color: #38bdf8;">Ace</strong>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "name": "Parking♠️Timer",
+  "description": "Keep track of parking meter ticket expiration with custom walk-back reminder timers, sound alarms, and VIP device access.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <!-- Background / Meter Chassis Gradient -->
+    <linearGradient id="chassisGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2a303c" />
+      <stop offset="50%" stop-color="#191e28" />
+      <stop offset="100%" stop-color="#0f131a" />
+    </linearGradient>
+
+    <!-- Bezel Border Highlight -->
+    <linearGradient id="borderGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#64748b" />
+      <stop offset="100%" stop-color="#1e293b" />
+    </linearGradient>
+
+    <!-- Golden Insert Plate -->
+    <linearGradient id="goldPlate" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fef08a" />
+      <stop offset="35%" stop-color="#d97706" />
+      <stop offset="100%" stop-color="#92400e" />
+    </linearGradient>
+
+    <!-- Gold Spade Emblem Gradient -->
+    <linearGradient id="goldSpade" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fffbeb" />
+      <stop offset="25%" stop-color="#fde047" />
+      <stop offset="60%" stop-color="#d97706" />
+      <stop offset="100%" stop-color="#78350f" />
+    </linearGradient>
+
+    <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="12" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+
+    <filter id="dropShadow" x="-10%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#000000" flood-opacity="0.8" />
+    </filter>
+  </defs>
+
+  <!-- Outer Rounded Squircle Base -->
+  <rect width="512" height="512" rx="112" fill="url(#chassisGrad)" stroke="url(#borderGrad)" stroke-width="12" />
+
+  <!-- Upper Housing Header -->
+  <path d="M 88 88 Q 256 70 424 88 L 424 160 L 88 160 Z" fill="#131720" opacity="0.6" />
+
+  <!-- Top Golden Ticket / Card Insert Accent -->
+  <rect x="92" y="58" width="248" height="88" rx="20" fill="url(#goldPlate)" opacity="0.9" />
+
+  <!-- Blue Parking 'P' Badge -->
+  <g filter="url(#dropShadow)">
+    <rect x="340" y="54" width="84" height="92" rx="18" fill="#1d4ed8" stroke="#3b82f6" stroke-width="3" />
+    <path d="M 364 80 H 388 C 400 80 408 86 408 97 C 408 108 400 114 388 114 H 378 V 132 H 364 V 80 Z M 378 92 V 102 H 387 C 392 102 395 99 395 97 C 395 94 392 92 387 92 H 378 Z" fill="#ffffff" />
+  </g>
+
+  <!-- Central Display Screen Frame -->
+  <rect x="88" y="140" width="336" height="264" rx="28" fill="#08090d" stroke="#334155" stroke-width="8" filter="url(#dropShadow)" />
+
+  <!-- Ambient Screen Amber Center Glow -->
+  <radialGradient id="screenAmbient" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#b45309" stop-opacity="0.28" />
+    <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+  </radialGradient>
+  <rect x="96" y="148" width="320" height="248" rx="22" fill="url(#screenAmbient)" />
+
+  <!-- Golden Ace of Spades Symbol in Center -->
+  <g filter="url(#dropShadow)" transform="translate(0, 4)">
+    <!-- Glow Backdrop -->
+    <path d="M 256 182 C 236 218 176 256 176 298 C 176 332 208 356 242 342 C 248 340 252 334 256 330 C 260 334 264 340 270 342 C 304 356 336 332 336 298 C 336 256 276 218 256 182 Z" fill="#eab308" opacity="0.35" filter="url(#softGlow)" />
+    
+    <!-- Main 3D Gold Ace of Spades -->
+    <path d="M 256 184 C 236 220 178 258 178 298 C 178 330 208 352 240 338 C 246 336 250 330 254 326 C 254 346 246 370 236 380 H 276 C 266 370 258 346 258 326 C 262 330 266 336 272 338 C 304 352 334 330 334 298 C 334 258 276 220 256 184 Z" fill="url(#goldSpade)" stroke="#fef08a" stroke-width="5" stroke-linejoin="round" />
+
+    <!-- Inner Core Bevel Shimmer -->
+    <path d="M 256 204 C 242 232 196 264 196 298 C 196 318 214 334 238 324 C 244 322 250 316 256 310 C 262 316 268 322 274 324 C 298 334 316 318 316 298 C 316 264 270 232 256 204 Z" fill="none" stroke="#fef08a" stroke-width="2" opacity="0.8" />
+  </g>
+
+  <!-- Lower Meter Hardware Controls (Key/Coin slot + Card Reader) -->
+  <g fill="#11141c" stroke="#1f293d" stroke-width="3">
+    <!-- Keyhole / Coin Slot -->
+    <path d="M 186 422 C 194 422 200 428 200 436 C 200 442 196 446 192 448 V 466 C 192 470 188 474 184 474 C 180 474 176 470 176 466 V 448 C 172 446 168 442 168 436 C 168 428 174 422 182 422 Z" fill="#080a0f" stroke="#374151" stroke-width="2" />
+    
+    <!-- Smart Card Reader Horizontal Slot -->
+    <rect x="256" y="434" width="108" height="18" rx="8" fill="#080a0f" stroke="#374151" stroke-width="2" />
+  </g>
+</svg>
